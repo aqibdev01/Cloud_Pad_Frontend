@@ -9,7 +9,7 @@ function Login() {
   
   const contextTheme = useContext(themeContext);
   const { theme } = contextTheme;
-  const host = "http://localhost:5000";
+  const host = "";
   const [credentials, setCredentials] = useState({ email: "", password: "" });
   let navigate = useNavigate();
   const handleOnChange = (event) => {

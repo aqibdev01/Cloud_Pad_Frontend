@@ -2,54 +2,51 @@ import React, { useState } from "react";
 import NoteContext from "./noteContext";
 
 const NoteState = (props) => {
-  const host = "http://localhost:5000";
-  const authToken = localStorage.getItem("token")
-  
+  const host = "";
   const [notes, setNotes] = useState([]);
 
   const fetchAllNotes = async () => {
+    const authToken = localStorage.getItem("token");
     const url = `${host}/api/notes/fetchAll`;
-    const method = "GET";
 
     const response = await fetch(url, {
-      method: method,
+      method: "GET",
       headers: {
         "Content-Type": "application/json",
         "auth-token": authToken,
       },
     });
     const jsonResponse = await response.json();
-    if(jsonResponse.success){
-      setNotes(jsonResponse.note)
-    }
-    else{
-      console.log(jsonResponse.error)
+    if (jsonResponse.success) {
+      setNotes(jsonResponse.note);
+    } else {
+      console.log(jsonResponse.error);
     }
   };
 
   const addNote = async (title, description, tag) => {
+    const authToken = localStorage.getItem("token");
     const url = `${host}/api/notes/addNote`;
-    const method = "POST";
 
     const response = await fetch(url, {
-      method: method,
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "auth-token":
-          authToken},
+        "auth-token": authToken,
+      },
       body: JSON.stringify({ title, description, tag }),
     });
-
     const jsonResponse = await response.json();
-    if(jsonResponse.success){
+    if (jsonResponse.success) {
       setNotes((prevNotes) => [...prevNotes, jsonResponse.note]);
-    }
-    else{
-      console.log(jsonResponse.error)
+    } else {
+      console.log(jsonResponse.error);
     }
   };
 
   const editNote = async (id, title, description, tag) => {
+    const authToken = localStorage.getItem("token");
+
     const response = await fetch(`${host}/api/notes/updateNote/${id}`, {
       method: "PUT",
       headers: {
@@ -58,17 +55,7 @@ const NoteState = (props) => {
       },
       body: JSON.stringify({ title, description, tag }),
     });
-    // const jsonResponse = await response.json();
-    // console.log(jsonResponse);
 
-    for (let index = 0; index < notes.length; index++) {
-      const element = notes[index];
-      if (element._id === id) {
-        element.title = title;
-        element.description = description;
-        element.tag = tag;
-      }
-    }
     if (response.ok) {
       setNotes((prevNotes) =>
         prevNotes.map((note) =>
@@ -79,18 +66,16 @@ const NoteState = (props) => {
   };
 
   const deleteNote = async (id) => {
+    const authToken = localStorage.getItem("token");
     const url = `${host}/api/notes/deleteNote/${id}`;
-    const method = "DELETE";
 
     const response = await fetch(url, {
-      method: method,
+      method: "DELETE",
       headers: {
         "Content-Type": "application/json",
         "auth-token": authToken,
       },
     });
-    // const jsonResponse = await response.json();
-    // console.log(jsonResponse);
     if (response.ok) {
       setNotes((prevNotes) => prevNotes.filter((note) => note._id !== id));
     }

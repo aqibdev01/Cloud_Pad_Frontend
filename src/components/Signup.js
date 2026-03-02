@@ -8,7 +8,7 @@ function Signup() {
   const { showAlert } = contextAlert;
   const contextTheme = useContext(themeContext);
   const { theme } = contextTheme;
-  const host = "http://localhost:5000";
+  const host = "";
   const [credentials, setCredentials] = useState({
     name: "",
     email: "",
@@ -57,10 +57,11 @@ function Signup() {
             Name
           </label>
           <input
-            type="name"
+            type="text"
             className="form-control"
             id="name"
             name="name"
+            value={credentials.name}
             required
             onChange={handleOnChange}
           />
